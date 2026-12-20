@@ -1,0 +1,10 @@
+BOT_TOKEN=your_telegram_bot_token
+WEBHOOK_SECRET=use_a_random_secret_between_1_and_256_characters
+NVIDIA_API_KEY=nvapi-your-nvidia-key
+AI_BASE_URL=https://integrate.api.nvidia.com/v1
+AI_MODEL=nvidia/nemotron-3.5-super-vl-120b-a12b
+COMPANY_NAME=TalentFlow HR
+ADMIN_IDS=8331424769
+TIME_ZONE=Europe/Kyiv
+# Optional: JSON lead forwarder webhook (Notion / Make / Google Sheets)
+# RECRUITER_WEBHOOK_URL=https://hook.eu1.make.com/your-webhook
