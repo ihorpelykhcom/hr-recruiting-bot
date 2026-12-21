@@ -4,7 +4,7 @@ NVIDIA_API_KEY=nvapi-your-nvidia-key
 AI_BASE_URL=https://integrate.api.nvidia.com/v1
 AI_MODEL=nvidia/nemotron-3.5-super-vl-120b-a12b
 COMPANY_NAME=TalentFlow HR
-ADMIN_IDS=8331424769
+ADMIN_IDS=YOUR_TELEGRAM_USER_ID
 TIME_ZONE=Europe/Kyiv
 # Optional: JSON lead forwarder webhook (Notion / Make / Google Sheets)
 # RECRUITER_WEBHOOK_URL=https://hook.eu1.make.com/your-webhook

@@ -116,8 +116,8 @@ test('escapeCsvCell and buildApplicationsCsv neutralize spreadsheet formulas', (
 });
 
 test('isSafeHttpsUrl and extractHttpsUrl enforce safe https links', () => {
-  assert.equal(isSafeHttpsUrl('https://github.com/ihorpelykh'), true);
-  assert.equal(isSafeHttpsUrl('http://github.com/ihorpelykh'), false);
+  assert.equal(isSafeHttpsUrl('https://github.com/example'), true);
+  assert.equal(isSafeHttpsUrl('http://github.com/example'), false);
   assert.equal(isSafeHttpsUrl('javascript:alert(1)'), false);
   assert.equal(isSafeHttpsUrl('https://user:pass@example.com'), false);
   assert.equal(extractHttpsUrl('Ось портфоліо: https://behance.net/demo.'), 'https://behance.net/demo');
