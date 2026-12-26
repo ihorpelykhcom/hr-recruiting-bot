@@ -14,6 +14,8 @@ export interface Env {
   DB: D1Database;
   BOT_TOKEN?: string;
   WEBHOOK_SECRET?: string;
+  BACKEND_API_URL?: string;
+  INTERNAL_API_SECRET?: string;
   NVIDIA_API_KEY?: string;
   AI_BASE_URL?: string;
   AI_MODEL?: string;
@@ -27,6 +29,8 @@ export interface AppConfig {
   db: D1Database;
   botToken: string;
   webhookSecret: string;
+  backendApiUrl: string;
+  internalApiSecret: string;
   nvidiaApiKey: string | null;
   aiBaseUrl: string;
   aiModel: string;

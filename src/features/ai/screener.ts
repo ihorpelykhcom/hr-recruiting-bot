@@ -138,10 +138,10 @@ export function scoreCandidateFallback(input: ScreenCandidateInput): ScreeningRe
 }
 
 export async function screenCandidate(
-  config: Pick<AppConfig, 'nvidiaApiKey' | 'aiBaseUrl' | 'aiModel'>,
+  config: Pick<AppConfig, 'nvidiaApiKey' | 'aiBaseUrl' | 'aiModel' | 'backendApiUrl' | 'internalApiSecret'>,
   input: ScreenCandidateInput,
 ): Promise<ScreeningResult> {
-  if (!config.nvidiaApiKey) {
+  if (!config.backendApiUrl && !config.nvidiaApiKey) {
     return scoreCandidateFallback(input);
   }
 
@@ -165,6 +165,26 @@ export async function screenCandidate(
   ].filter(Boolean).join('\n');
 
   try {
+    const { callBackendAI } = await import('../../shared/ai-client.ts');
+    const backendResp = await callBackendAI(
+      config,
+      {
+        bot: 'hr-recruiting-bot',
+        model: config.aiModel,
+        messages: [
+          { role: 'system', content: systemPrompt },
+          { role: 'user', content: userPrompt },
+        ],
+        temperature: 0.2,
+        maxTokens: 600,
+        enableThinking: false,
+      },
+      AI_TIMEOUT_MS,
+    );
+    if (backendResp) {
+      return parseScreeningJson(backendResp.content) ?? scoreCandidateFallback(input);
+    }
+
     const response = await fetch(`${config.aiBaseUrl}/chat/completions`, {
       method: 'POST',
       signal: AbortSignal.timeout(AI_TIMEOUT_MS),

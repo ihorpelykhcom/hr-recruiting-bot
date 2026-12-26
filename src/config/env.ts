@@ -32,6 +32,8 @@ export function loadConfig(env: Env): AppConfig {
     db: env.DB,
     botToken,
     webhookSecret,
+    backendApiUrl: (env.BACKEND_API_URL?.trim() || '').replace(/\/+$/, ''),
+    internalApiSecret: env.INTERNAL_API_SECRET?.trim() || '',
     nvidiaApiKey: env.NVIDIA_API_KEY?.trim() || null,
     aiBaseUrl: (env.AI_BASE_URL?.trim() || DEFAULT_AI_BASE_URL).replace(/\/+$/, ''),
     aiModel: env.AI_MODEL?.trim() || DEFAULT_AI_MODEL,
